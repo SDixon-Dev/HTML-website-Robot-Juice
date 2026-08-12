@@ -1,0 +1,169 @@
+/* Shared page width */
+
+.homePage main {
+    display: block;
+}
+
+.productPage main {
+    display: block;
+}
+
+#Logo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 25px;
+}
+
+#Logo > div {
+    margin-top: 4px;
+}
+
+#NavList {
+    display: flex;
+    width: 100%;
+    margin: 0;
+}
+
+.NavButton {
+    flex: 1;
+}
+
+.NavButton a {
+    display: block;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+
+/* Homepage feature links */
+
+#articleLinks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.articleLinkItem {
+    min-width: 0;
+}
+
+.articleImage {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+
+/* Homepage news and poll */
+
+#newsPollLayout{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    column-gap: 35px;
+    align-items: start;
+}
+
+#news{
+    min-width: 0;
+}
+
+#PollComp{
+    align-self: start;
+}
+
+/* Product page top area */
+
+.productLayout {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 20px;
+}
+
+#ProductGallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.productImages {
+    width: 100%;
+}
+
+.mainProductImage {
+    width: 100%;
+}
+
+
+/* Similar products */
+
+#similarProducts {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+#similarProducts img {
+    width: 100%;
+}
+
+
+/* Reviews */
+
+.review {
+    display: grid;
+    grid-template-columns: 110px 230px 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.reviewImage {
+    width: 100%;
+}
+
+
+/* Footer */
+
+#footer1 {
+    display: grid;
+    grid-template-columns: 180px 1fr 250px;
+    gap: 50px;
+    align-items: start;
+}
+
+#BikeMag {
+    width: 100%;
+}
+
+#footer2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+#footer2List {
+    display: flex;
+    gap: 8px;
+}
+
+
+/* Smaller screens */
+
+@media (max-width: 800px) {
+    #NavList,
+    #footer2 {
+        flex-direction: column;
+    }
+
+    #articleLinks,
+    #similarProducts {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    main,
+    .productLayout,
+    .review,
+    #footer1 {
+        display: block;
+    }
+}

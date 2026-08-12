@@ -1,0 +1,153 @@
+<!DOCTYPE html> <!--Sets the document type as HTML-->
+
+<HTML>
+    
+    <Head> <!--Contains information required for the webpages to function but which is not to be displayed on the website-->
+        <title>Robot Juice</title>
+
+        <meta charset="utf-8"/> 
+        <meta name="viewport" content="width=device-width, initial-scale=1"> <!--sets the scale and dimensions of the webpage-->
+        <link href="https://fonts.googleapis.com/css?family=Damion" rel="stylesheet"> <!--Links the the text fonts used-->
+        <link href="https://fonts.googleapis.com/css?family=Iceberg" rel="stylesheet">
+        <link rel="stylesheet" href="grid.css"/> <!--Links to the css files for styling the webpage-->
+        <link rel="stylesheet" href="style.css"/>
+        
+        <script src="assets/jquery.min.js"></script> <!--Links to the JavaScript assets to be used by the JS files-->
+        <script src="poll.js"></script> <!--Links to the JS files used for the JS elements of the webpages-->
+        <script src="reviews.js"></script>
+
+    </Head>
+    <body class="homePage"> <!--contains all information displayed on the website-->
+        <header>
+            <section id = "Logo"> <!--Section containing thr Webpage Logo-->
+                    <p id = "Robot">Robot</p> <!--each p tag in header has a unique id for their unique styling requirements-->
+                <div> <!--Keeps Juice and slogan together for styling-->
+                    <p id = "Juice">Juice</p>
+                    <p id = "Slogan">fictitious cycle lubricants</p>
+                </div>
+
+
+            </section>
+            <nav> <!--Navigation Bar-->
+                <ul id = "NavList"> <!--unordered list with six li elements and a href for buttons-->
+                    <li class="NavButton" id = "NavHome"><a href="index.html">Home</a></li> 
+                    <li class="NavButton" id = "NavProducts" ><a href="product.html">Products</a></li>
+                    <li class="NavButton" id = "NavProtect" ><a href="#">Protect</a></li> <!--only two links to webpages required, so remaining 4 buttons simply link back to top of the current page-->
+                    <li class="NavButton" id = "NavStocklists"><a href="#">Stocklists</a></li>
+                    <li class="NavButton" id = "NavEvents"><a href="#">Events</a></li>
+                    <li class="NavButton" id = "NavReviews"><a href="#">Reviews</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main> <!--Main contents of Index.html webpage-->
+            <article>
+                <img  id = "Banner" src="images/robotbanner.jpg" alt = "Robot on bike Banner"/> <!--main banner image-->
+                <section>
+                    <h1 id = "h1line1">Robot Juice is the ultimate fictitious bicycle and motorcycle</h1> 
+                    <h1 id = "h1line2">lubricant oils.</h1> <!--2 tags for styling like the design templates given-->
+                </section>
+            </article>
+
+            <article id = "articleLinks"> <!--The 4 articles deiplayed below the banner-->
+                <section class="articleLinkItem"> 
+                    <!--Each article part of same class for styling since they follow the same html structure-->
+                    <img class = "articleImage" src="images/bikechain-bikeoil.jpg" alt = "bike chain"/>
+                    <h2>Bike Oil</h2>
+                    <p class = "articleText">Stops and protects against rust, reduces friction on moving parts and is essential on any cycle.</p>
+                </section>
+                <section class = "articleLinkItem">
+                    <img class = "articleImage" src="images/cycleside-drylubrication.jpg" alt = "Dry lube"/>
+                    <h2>Dry Lubricant</h2>
+                    <p class ="articleText">Perfect chain lubricant for dry road riding. Resists water penetration and wash-off easily.</p>
+                </section>
+                <section class = "articleLinkItem">
+                    <img class = "articleImage" src="images/frontcycle-wetlubrication.jpg" alt = "Wet lube"/>
+                    <h2>Wet Lubricant</h2>
+                    <p class ="articleText">A thick, heavy dirty lube designed to stick to the chain in wet conditions. Ideal for extreme weather and long distance riding.</p>
+                </section>
+                <section class = "articleLinkItem">
+                    <img class = "articleImage" src="images/productreviews.jpg" alt ="Product Reviews"/>
+                    <h2>Product Reviews</h2>
+                    <p class ="articleText">Read what the press and our customers say about our excellent products.</p>
+                </section>
+            </article>
+
+            <section id="newsPollLayout">
+                <article id = "news">
+                    <h2 id ="LatestNews">Latest News</h2>
+                    <section class ="newsPara">  <!--same class -->
+                        <h4>News item one!</h4>
+                        <p class ="newsText">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Pellentesque dignissim enim sit amet. In hac habitasse platea dictumst quisque sagittis purus. </p>
+                        <p class = "newsDate">September, 2012</p> <!--news date a separate p tag for styling differences -->
+                    </section>
+                    <section class = "newsPara">
+                        <h4>News item two!</h4>
+                        <p class ="newsText" >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Pellentesque dignissim enim sit amet. In hac habitasse platea dictumst quisque sagittis purus. </p>
+                        <p class = "newsDate">September, 2012</p>
+                    </section>
+                    <section class = "newsPara">
+                        <h4>News item three!</h4>
+                        <p class ="newsText">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Pellentesque dignissim enim sit amet. In hac habitasse platea dictumst quisque sagittis purus. </p>
+                        <p class = "newsDate">September, 2012</p>
+                    </section>
+                </article>
+                <aside id = "PollComp"> 
+                    <h2>Reader Poll</h2>
+                    <p class = "pollTextRed">Are Robot Juice the best and most usable and accessible fake oils around?</p>
+                    <input type="radio" name= "pollAnswer" id="PollYes" value ="yes">
+                    <label for= "PollYes">Yes</label>
+                    <input type="radio" name = "pollAnswer" id="PollNo" value="no">
+                    <label for= "PollNo">No</label>
+                    <h2>Competition</h2>
+                    <p class = "pollText">Win absolutely nothing by entering this extremely expensive competitiion. Robot Juice will not send you a full range of our cycling and motorcycle oils and lubricants as we do not exist. But just for fun...</p>
+                    <p class = "pollText">Which Film is our address made up from?</p>
+                    <ul id = "Comp">
+                        <li>a) Armageddon</li>
+                        <li>b) Harry Potter</li>
+                        <li>c) The Simpson (Movie)</li>
+                    </ul>
+                    <p class ="pollText">answers on a postcard please.</p>
+                </aside>
+            </section>
+        </main>
+
+        <footer>
+            <article id = "footer1">
+                    <img id = "BikeMag" src="images/cyclemagazine.jpg" alt = "Cycle Magazine"/>
+                <section id = LatestReviews>
+                    <h2 class ="footer1Header">Latest Reviews</h2>
+                    <p class = "footer1Text">Cycling magazine has given Robot Juice a 5 star rating in its latest reviews of dry lubricants. Robot Juice Dry lube was rated the highest out of over 40 top brand dry lubes.</p>
+                </section>
+                <section id = "footerLinks">
+                    <h2 class = "footer1Header">Links</h2>
+                    <ul id = "fLinks">
+                        <li class = "f1Links"><a href="https://www.edgehill.ac.uk/">Edge Hill University</a></li>
+                        <li class = "f1Links" ><a href="https://www.edgehill.ac.uk/computerscience/people/academic-staff/david-walsh/">Dave Walsh</a></li>
+                        <li class = "f1Links"><a href="https://twitter.com/walsh_d">https://twitter.com/walsh_d</a></li>
+                        <li class = "f1Links"><a href="#">CIS1110 - Web Design and Development module</a></li>
+                    </ul>
+                </section>
+            </article>
+
+            <article id ="footer2">
+                <section id = "f2Left">
+                    <p class ="footer2Text">Robot Juice Fictitious Products Not Ltd., Unit 9&#190;, Privet Drive, Little Whingeing, Surrey DN18 5RP</p>
+                    <p class = "footer2Text">Telephone: +44 (0)1695 657648. Email: walshd@edgehill.ac.uk</p>
+                </section>
+                <section id = "f2Right">
+                    <ul id = "footer2List">
+                        <li class = "f2Links"><a href = "#">Contact us</a></li>
+                        <li>|</li>
+                        <li class = "f2Links"><a href = "#">Privacy</a></li>
+                        <li>|</li>
+                        <li class = "f2Links" ><a href = "#">Terms and Conditions</a></li>
+                        <li>|</li>
+                        <li class = "f2Links"><a href = "#">Accessibility</a></li>
+                    </ul>
+                    <p class = "footer2Text">Copyright &#169; 2018 Dave Walsh. Design by Dave Walsh</p>
+                </section>
+            </article>
+        </footer>
+    </body>
+</HTML>

@@ -1,0 +1,274 @@
+
+/*Header CSS*/
+
+* { 
+    box-sizing: border-box;
+}
+
+header {
+    background-color: #eeeeee;
+    max-width: 1466px;
+    margin: 0 auto;
+    padding-left: 183px;
+    padding-right: 183px;
+}
+
+#Robot {
+    font-family: Damion;
+    color: #c5110b;
+    font-size: 75px;
+    line-height: 1;
+    margin: 0;
+}
+
+#Juice{
+    font-family: Damion;
+    color: #000000;
+    font-size: 75px;
+    line-height: 0.8;
+    margin: 0;
+}
+
+#Slogan{
+    font-family: Arial;
+    color: #333333;
+    font-size: 14px;
+    line-height: 0.8;
+    margin: 4px 0 0 5px;
+
+}
+
+nav{
+    border-top: 1px solid #cccccc;
+    border-bottom: 1px solid #cccccc;
+    padding: 0%;
+    text-align: center;
+}
+
+.NavButton {
+    position: relative;
+}
+
+.NavButton:not(:last-child)::after{
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 33%;
+    height: 40%;
+    width: 1px;
+    background-color: #cccccc;
+}
+
+#NavList{
+    list-style-type: none;
+    padding: 0%;
+
+}
+
+.NavButton a{
+    color: #333333;
+    font-family: Arial;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+#NavList a:hover{
+    background-color: #c5110b;
+    color: #ffffff;
+}
+
+
+/*Footer CSS*/
+
+#BikeMag {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+
+#footer1{
+    background-color: #ffffff;
+    border-top: 1px solid #333333;
+    max-width: 1466px;
+    margin: 0 auto;
+    padding-left: 183px;
+    padding-right: 183px;
+   
+}
+
+#LatestReviews {
+    padding-left:40px;
+}
+
+#footer2{
+    border-top: 1px solid #333333; 
+    background-color: #c5110b;
+    max-width: 1466px;
+    margin: 0 auto;
+    padding-left: 183px;
+    padding-right: 183px;
+    padding-bottom: 50px;
+}
+
+#fLinks{
+    list-style-type: none; 
+    padding: 0%; 
+}
+
+.f1Links {
+    margin-bottom: 12px;
+}
+
+.f1Links a{
+    color: #c5110b;
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+#footer2List{
+    list-style-type: none;
+    font-family: Arial;
+    padding: 0%;
+}
+
+.f2Links a{
+    color: #000000;
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+
+}
+
+.footer1Header{
+    font-family: Arial;
+    color: #c5110b;
+    font-size: 28px;
+    
+}
+
+.footer1Text{
+    font-family: Arial;
+    color: #c5110b;
+    font-size: 12px;
+    font-weight: bold;
+    max-width: 220px;
+}
+
+.footer2Text{
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* Home Page CSS*/
+
+main {
+    background-color: #eeeeee;
+    max-width: 1466px;
+    margin: 0 auto;
+    padding-left: 183px;
+    padding-right: 183px;
+}
+/*Banner Photo and Header 1 Article CSS*/
+
+#Banner{
+    width: 100%;
+    max-width: 100%;
+    border-bottom: 8px solid #575859;
+}
+
+#h1line1{
+    text-align: center;
+    font-family: iceberg;
+    font-size: 35px;
+    margin-bottom: 0%;
+    color: #575859;
+}
+
+#h1line2{
+    text-align: center;
+    font-family: iceberg;
+    font-size: 35px;
+    margin-top: 0%;
+    color: #575859;
+}
+
+/*Images with title and sentences Article CSS*/
+
+#articleLinks{
+    border-top: 1.5px solid #575859;
+    border-bottom: 1.5px solid #575859;
+    padding-top: 55px;
+    padding-bottom: 40px;
+}
+
+.articleImage{
+    box-shadow: 3px 3px 3px #575859;
+}
+
+h2{
+    font-family: iceberg;
+}
+
+.articleText{
+    font-family: Arial;
+}
+
+/*news Article CSS*/
+
+#news{
+    padding-top: 45px;
+    padding-bottom: 55px;
+}
+
+h4 {
+    font-family: Arial;
+    color: rgb(131, 108, 71);
+}
+
+.newsText{
+    font-family: Arial;
+}
+
+.newsDate{
+    text-align: right;
+    color: #c5110b;
+    font-family: Arial;
+    font-style: italic;
+}
+
+/*Poll & Competition Aside CSS */
+
+aside{
+    background-color: #ffffff;
+    margin-top: 45px;
+    padding: 15px;
+    align-self: start;
+}
+
+.pollTextRed{
+    font-family: Arial;
+    color: #c5110b;
+}
+
+.pollYesText{
+    font-family: Arial;
+}
+
+.pollNoText{
+    font-family: Arial;
+}
+
+.pollText{
+    font-family: Arial;
+}
+
+#Comp{
+    list-style-type: none;
+    padding: 0%;
+    font-family: Arial;
+}
