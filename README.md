@@ -95,6 +95,7 @@ product.html
 | `product.js` | Implements the interactive product gallery and switches the main product image when thumbnails are selected. |
 | `reviews.json` | Local JSON dataset containing customer names, review comments and star ratings. |
 | `images/` | Contains product images, review icons, social media icons and other website imagery. |
+| `reference designs` | Contains the reference images the website pages adhere to. |
 
 ------------------------------------------------------------------------
 
