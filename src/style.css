@@ -1,9 +1,26 @@
-
-/*Header CSS*/
+/*=====================================
+  GLOBAL / SHARED STYLES
+  =====================================*/
 
 * { 
     box-sizing: border-box;
 }
+
+h2{
+    font-family: iceberg;
+}
+
+main {
+    background-color: #eeeeee;
+    max-width: 1466px;
+    margin: 0 auto;
+    padding-left: 183px;
+    padding-right: 183px;
+}
+
+/*=====================================
+  HEADER
+  =====================================*/
 
 header {
     background-color: #eeeeee;
@@ -38,6 +55,8 @@ header {
 
 }
 
+/* Navigation */
+
 nav{
     border-top: 1px solid #cccccc;
     border-bottom: 1px solid #cccccc;
@@ -45,10 +64,17 @@ nav{
     text-align: center;
 }
 
+#NavList{
+    list-style-type: none;
+    padding: 0%;
+
+}
+
 .NavButton {
     position: relative;
 }
 
+/* Creates the short divider lines between nav items */
 .NavButton:not(:last-child)::after{
     content: "";
     position: absolute;
@@ -57,12 +83,6 @@ nav{
     height: 40%;
     width: 1px;
     background-color: #cccccc;
-}
-
-#NavList{
-    list-style-type: none;
-    padding: 0%;
-
 }
 
 .NavButton a{
@@ -77,105 +97,13 @@ nav{
     color: #ffffff;
 }
 
+/*=====================================
+  INDEX PAGE
+  =====================================*/
 
-/*Footer CSS*/
+/* Main Banner */
 
-#BikeMag {
-    padding-top: 30px;
-    padding-bottom: 30px;
-}
-
-
-#footer1{
-    background-color: #ffffff;
-    border-top: 1px solid #333333;
-    max-width: 1466px;
-    margin: 0 auto;
-    padding-left: 183px;
-    padding-right: 183px;
-   
-}
-
-#LatestReviews {
-    padding-left:40px;
-}
-
-#footer2{
-    border-top: 1px solid #333333; 
-    background-color: #c5110b;
-    max-width: 1466px;
-    margin: 0 auto;
-    padding-left: 183px;
-    padding-right: 183px;
-    padding-bottom: 50px;
-}
-
-#fLinks{
-    list-style-type: none; 
-    padding: 0%; 
-}
-
-.f1Links {
-    margin-bottom: 12px;
-}
-
-.f1Links a{
-    color: #c5110b;
-    font-family: Arial;
-    font-size: 12px;
-    font-weight: bold;
-    text-decoration: underline;
-}
-
-#footer2List{
-    list-style-type: none;
-    font-family: Arial;
-    padding: 0%;
-}
-
-.f2Links a{
-    color: #000000;
-    font-family: Arial;
-    font-size: 12px;
-    font-weight: bold;
-    text-decoration: none;
-
-}
-
-.footer1Header{
-    font-family: Arial;
-    color: #c5110b;
-    font-size: 28px;
-    
-}
-
-.footer1Text{
-    font-family: Arial;
-    color: #c5110b;
-    font-size: 12px;
-    font-weight: bold;
-    max-width: 220px;
-}
-
-.footer2Text{
-    font-family: Arial;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-
-/* Home Page CSS*/
-
-main {
-    background-color: #eeeeee;
-    max-width: 1466px;
-    margin: 0 auto;
-    padding-left: 183px;
-    padding-right: 183px;
-}
-/*Banner Photo and Header 1 Article CSS*/
-
-#Banner{
+  #Banner{
     width: 100%;
     max-width: 100%;
     border-bottom: 8px solid #575859;
@@ -197,7 +125,7 @@ main {
     color: #575859;
 }
 
-/*Images with title and sentences Article CSS*/
+/* Featured article links */
 
 #articleLinks{
     border-top: 1.5px solid #575859;
@@ -210,15 +138,11 @@ main {
     box-shadow: 3px 3px 3px #575859;
 }
 
-h2{
-    font-family: iceberg;
-}
-
 .articleText{
     font-family: Arial;
 }
 
-/*news Article CSS*/
+/*Latest news*/
 
 #news{
     padding-top: 45px;
@@ -241,7 +165,7 @@ h4 {
     font-style: italic;
 }
 
-/*Poll & Competition Aside CSS */
+/* Reader Poll & Competition */
 
 aside{
     background-color: #ffffff;
@@ -255,14 +179,8 @@ aside{
     color: #c5110b;
 }
 
-.pollYesText{
-    font-family: Arial;
-}
-
-.pollNoText{
-    font-family: Arial;
-}
-
+.pollYesText,
+.pollNoText,
 .pollText{
     font-family: Arial;
 }
@@ -271,4 +189,343 @@ aside{
     list-style-type: none;
     padding: 0%;
     font-family: Arial;
+}
+
+/*=====================================
+  PRODUCT PAGE
+  =====================================*/
+
+.productImages {
+    display: block;
+    border: 1px solid #c5110b;
+    padding: 2px;
+    cursor: pointer;
+    opacity: 0.8;
+    box-sizing: border-box;
+}
+
+.productImages:hover {
+    opacity: 1;
+}
+
+.productImages.activeThumbnail {
+    border: 2px solid #c5110b;
+    opacity: 1;
+}
+
+.mainProductImage {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Product Info */
+
+#ProductInfo h2 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+#Price {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #c5110b;
+    font-family: Arial;
+    font-weight: bold;
+}
+
+/* Product dropdown controls */
+
+#SizeSelection,
+#QuantitySelection {
+    width: 48%;
+    height: 38px;
+    padding: 0 10px;
+    margin-bottom: 10px;
+
+    background-color: #eeeeee;
+
+    border: 1px solid #999999;
+    border-radius: 2px;
+
+    color: #333333;
+    font-family: Arial;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#SizeSelection {
+    margin-right: 2%;
+}
+
+/* Buy Button */
+
+#BuyButton {
+    display: block;
+    width: 100%;
+    height: 40px;
+
+    margin-bottom: 15px;
+
+    border: none;
+    background-color: #c5110b;
+
+    color: #ffffff;
+    font-family: Arial;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+
+    cursor: pointer;
+}
+
+#BuyButton:hover {
+    background-color: #a90e09;
+}
+
+/* Stocklist & sharing links */
+
+#StocklistLink {
+    margin: 8px 0 3px 0;
+    text-align: right;
+}
+
+#StocklistLink a {
+    color: #888888;
+    font-family: Arial;
+    font-size: 12px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+#ShareRow {
+    display: flex;
+    justify-content: right;
+    align-items: right;
+    gap: 4px;
+    width: 100%;
+    margin-top: 3px;
+    margin-bottom: 20px;
+}
+
+#share {
+    margin: 0 5px 0 0;
+    color: #888888;
+    font-family: Arial;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+#ShareRow a {
+    display: flex;
+    align-items: right;
+}
+
+#ShareRow img {
+    display: block;
+}
+
+/* Similar Products */
+
+.similarProductsSection {
+    border-top: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+
+    padding-top: 12px;
+    padding-bottom: 25px;
+
+    margin-top: 30px;
+    margin-bottom: 0;
+}
+
+.similarProductsSection h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Product Reviews */
+
+.reviewHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reviewHeader h2 {
+    margin: 15px 0;
+}
+
+.Review {
+    list-style: none;
+    padding: 30px 0;
+    border-bottom: 1px solid #cccccc;
+}
+
+.Review:first-child {
+    border-top: 1px solid #cccccc;
+}
+
+.reviewMiddle {
+    font-family: Arial;
+}
+
+.reviewName {
+    margin: 8px 0 0 0;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.reviewContent {
+    margin: 0;
+    font-family: Arial;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.roundedReviewImage {
+    border-radius: 25px;
+}
+
+.productPage main ul {
+    margin: 0;
+    padding: 0;
+}
+
+/* Product review star ratings */
+
+#Stars,
+.reviewStars,
+.reviewStars span {
+    margin: 0;
+    font-family: Iceberg;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+#Stars,
+.redStars {
+    color: #c5110b;
+}
+
+.blackStars {
+    color: #000000;
+}
+
+/* Review reveal / hide button */
+
+#RevealReviews {
+    display: block;
+    width: 220px;
+    margin: 35px auto 0 auto;
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 8px;
+    background-color: #c5110b;
+
+    color: #ffffff;
+    font-family: Arial;
+    font-weight: bold;
+    text-transform: uppercase;
+
+    cursor: pointer;
+}
+
+/* Product page spacing before footer */
+
+.productPage main {
+    padding-bottom: 25px;
+}
+
+/*=====================================
+  FOOTER
+  =====================================*/
+
+/* Upper footer */
+
+#footer1{
+    background-color: #ffffff;
+    border-top: 1px solid #333333;
+    max-width: 1466px;
+    margin: 0 auto;
+    padding-left: 183px;
+    padding-right: 183px;
+   
+}
+
+#BikeMag {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+#LatestReviews {
+    padding-left:40px;
+}
+
+.footer1Header{
+    font-family: Arial;
+    color: #c5110b;
+    font-size: 28px;
+    
+}
+
+.footer1Text{
+    font-family: Arial;
+    color: #c5110b;
+    font-size: 12px;
+    font-weight: bold;
+    max-width: 220px;
+}
+
+#fLinks{
+    list-style-type: none; 
+    padding: 0%; 
+}
+
+.f1Links {
+    margin-bottom: 12px;
+}
+
+.f1Links a{
+    color: #c5110b;
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Lower footer */
+
+#footer2{
+    border-top: 1px solid #333333; 
+    background-color: #c5110b;
+    max-width: 1466px;
+    margin: 0 auto;
+    padding-left: 183px;
+    padding-right: 183px;
+    padding-bottom: 50px;
+}
+
+#footer2List{
+    list-style-type: none;
+    font-family: Arial;
+    padding: 0%;
+}
+
+.f2Links a{
+    color: #000000;
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+
+}
+
+.footer2Text{
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: bold;
 }

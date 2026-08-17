@@ -1,98 +1,138 @@
-$(document).on('ready', function() {  
-    var response = $.ajax('https://student.computing.edgehill.ac.uk/~walshd/cis1110api/product-reviews/bikeoil'); 
-    response.done(function(data) {  
-        for (var idx = 0; idx < data.length; idx++) { 
-            var user = data[idx].nickname;  
-            var reviewText = data[idx].review;  
-            var starRating = data[idx].rating;  //sets variables for review contents
+// Loads review data from reviews.json, populates the first five
+// visible reviews, and creates additional hidden reviews.
 
-            if (idx < 5) { //gets first 5 reviews for dislay  
-                var titles = document.getElementsByClassName('reviewName'); 
-                titles[idx].innerHTML = user;  
-                var reviews = document.getElementsByClassName('reviewContent'); 
-                reviews[idx].innerHTML = reviewText; 
+$(document).ready(function () {
 
-        }   else { //else creates new sections into the html when review button is clicked to display rest of reviews
-                var reviewEntry = document.createElement('li');  
-                reviewEntry.className = 'review newreview';  
-                document.getElementById('reviews').appendChild(reviewEntry); 
-                var newImg = document.createElement('img'); 
-                newImg.className = 'reviewImage'; 
-                newImg.src = "robot_juice_images/reviewIcon1.jpg"; 
-                reviewEntry.appendChild(newImg); 
-                var newSection = document.createElement('Section');
-                newDiv.className = 'reviewMiddle'; 
-                reviewEntry.appendChild(newSection); 
-                var newTitleTag = document.createElement('p'); 
-                newTitleTag.className = 'reviewName';
-                var newTitle = document.createTextNode(user); 
-                newTitleTag.appendChild(newTitle); 
-                newSection.appendChild(newTitleTag); 
-                var newReviewTag = document.createElement('p'); 
-                newReviewTag.className = 'reviewContent'; 
-                var newReview = document.createTextNode(reviewText); 
-                newReviewTag.appendChild(newReview); 
-                reviewEntry.appendChild(newReviewTag); 
-                reviewEntry.style.display = "none"; 
-        }
-        var middleSections = document.getElementsByClassName('reviewmiddle'); //gets variables ready to put reviews into html
-        var showOfStars = document.createElement('Stars');
-
-        showOfStars.className = 'Stars'; 
-        var rStars = document.createElement('h2'); 
-        rStars.className = 'redstars'; 
-        var gStars = document.createElement('h2'); 
-        gStars.className = 'greystars'; 
-
-        showOfStars.appendChild(rStars); 
-        showOfStars.appendChild(gStars);
-
-        if (starRating == 0) {  //If else that determine number of star per review to display
-            var redStars = document.createTextNode('');
-            var greyStars = document.createTextNode('*****');
-        } 
-        else if (starRating == 1) {
-            var redStars = document.createTextNode('*');
-            var greyStars = document.createTextNode('****');
-        } 
-        else if (starRating == 2) {
-            var redStars = document.createTextNode('**');
-            var greyStars = document.createTextNode('***');
-        } 
-        else if (starRating == 3) {
-            var redStars = document.createTextNode('***');
-            var greyStars = document.createTextNode('**');
-        } 
-        else if(starRating == 4) {
-            var redStars = document.createTextNode('****');
-            var greyStars = document.createTextNode('*');
-        } 
-        else {
-            var redStars = document.createTextNode('*****');
-            var greyStars = document.createTextNode('');
-        }
-        rStars.appendChild(redStars); 
-        gStars.appendChild(greyStars);
-        middleSections[idx].insertBefore(showOfStars, middleSections[idx].firstChild); 
-      }
-    });
-  
-    $('#RevealReviews').on('click', function(event) { //reveals the reviews onc eht button RevealsReviews is clicked
-    event.preventDefault();
-    var toggleReviews = document.getElementById("Read all Reviews");
-    var addedReviews = document.getElementsByClassName('newReview');
-    if (toggleReviews.className === "Rhidden") {
-        toggleReviews.className = "Rshown";
-        for (var i = 0; i < addedReviews.length; i++) {
-            addedReviews[i].style.display = "grid";
-        }
-    } 
-    else {
-        toggleReviews.className = "Rhidden";
-        for (var i = 0; i < addedReviews.length; i++) {
-            addedReviews[i].style.display = "none";
-        }
+    const reviewList = document.getElementById("reviews");
+    const revealButton = document.getElementById("RevealReviews");
+    
+    // Stop the script if the review section is not present.
+    if (!reviewList || !revealButton) {
+        return;
     }
+
+    $.ajax({url: "reviews.json", dataType: "json"}).done(function (data) {
+
+        const visibleReviews = document.getElementsByClassName("Review");
+
+        data.forEach(function (reviewData, index) {
+
+            const user = reviewData.nickname;
+            const reviewText = reviewData.review;
+            const starRating = reviewData.rating;
+
+            // Populate the first five reviews visible in product.html
+            if (index < 5) {
+
+                const review = visibleReviews[index];
+
+                review.getElementsByClassName("reviewName")[0].textContent = user;
+                review.getElementsByClassName("reviewContent")[0].textContent = reviewText;
+                review.getElementsByClassName("reviewStars")[0].innerHTML = createStars(starRating);
+
+            }
+
+            // Create additional reviews and initially hide them
+            else {
+                const newReview = createReviewEntry(
+                    user,
+                    reviewText,
+                    starRating
+                );
+
+                reviewList.appendChild(newReview);
+            }
+        });
+    })
+
+    .fail(function () {
+        console.error("Unable to load reviews.json.");
     });
+
+
+    // Toggles additional reviews between visible and hidden.
+    revealButton.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const addedReviews =
+            document.getElementsByClassName("newReview");
+
+        if (addedReviews.length === 0) {
+            return;
+        }
+
+        const reviewsAreHidden =
+            addedReviews[0].style.display === "none";
+
+        for (let i = 0; i < addedReviews.length; i++) {
+            addedReviews[i].style.display =
+                reviewsAreHidden ? "grid" : "none";
+        }
+
+        revealButton.textContent =
+            reviewsAreHidden ? "Hide Reviews" : "Read All Reviews";
+    });
+
 });
-  
+
+// Creates a hidden review row for reviews after the first five.
+function createReviewEntry(user, reviewText, starRating) {
+
+    const reviewEntry = document.createElement("li");
+    reviewEntry.className = "Review newReview";
+    reviewEntry.style.display = "none";
+
+
+    const reviewImage = document.createElement("img");
+    reviewImage.className = "reviewImage roundedReviewImage";
+    reviewImage.src = "images/reviewicon1.jpg";
+    reviewImage.alt = "Review Icon";
+
+    reviewEntry.appendChild(reviewImage);
+
+
+    const reviewMiddle = document.createElement("section");
+    reviewMiddle.className = "reviewMiddle";
+
+
+    const stars = document.createElement("p");
+    stars.className = "reviewStars";
+    stars.innerHTML = createStars(starRating);
+
+    reviewMiddle.appendChild(stars);
+
+
+    const reviewName = document.createElement("p");
+    reviewName.className = "reviewName";
+    reviewName.textContent = user;
+
+    reviewMiddle.appendChild(reviewName);
+    reviewEntry.appendChild(reviewMiddle);
+
+
+    const reviewContent = document.createElement("p");
+    reviewContent.className = "reviewContent";
+    reviewContent.textContent = reviewText;
+
+    reviewEntry.appendChild(reviewContent);
+
+    return reviewEntry;
+}
+
+
+// Converts a numeric rating into red and black star characters.
+function createStars(rating) {
+
+    const redStars = "*".repeat(rating);
+    const blackStars = "*".repeat(5 - rating);
+
+    return (
+        '<span class="redStars">' +
+        redStars +
+        '</span>' +
+        '<span class="blackStars">' +
+        blackStars +
+        '</span>'
+    );
+}

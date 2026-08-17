@@ -1,83 +1,135 @@
 <!DOCTYPE html>
 
-<html>
-
-    <head>
+<html lang="en">
+    
+<head>
         <title>Robot Juice</title>
-
+        
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         
+        <!-- Google fonts used -->
         <link href="https://fonts.googleapis.com/css?family=Damion" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css?family=Iceberg" rel="stylesheet">
+        
+        <!-- Page layout and visual styling -->
         <link rel="stylesheet" href="grid.css"/>
         <link rel="stylesheet" href="style.css"/>
         
-        <script src="assets/jquery.min.js"></script>
-        <script src="poll.js"></script>
-        <script src="reviews.js"></script>
+
     </head>
 
-    <body>
+    <body class="productPage">
 
+        <!-- Site header with logo and navigation -->
         <header>
-            <section id = "Logo"> <!--Section containing thr Webpage Logo-->
-                <p id = "Robot">Robot</p> <!--each p tag in header has a unique id for their unique styling requirements-->
-            <div> <!--Keeps Juice and slogan together for styling-->
+            
+            <section id = "Logo">
+                <p id = "Robot">Robot</p>
+            
+                <div>
                 <p id = "Juice">Juice</p>
                 <p id = "Slogan">fictitious cycle lubricants</p>
-            </div>
+                </div>
+            </section>
 
-
-        </section>
-        <nav> <!--Navigation Bar-->
-            <ul id = "NavList"> <!--unordered list with six li elements and a href for buttons-->
+        <nav>
+            <ul id = "NavList">
                 <li class="NavButton" id = "NavHome"><a href="index.html">Home</a></li> 
                 <li class="NavButton" id = "NavProducts" ><a href="product.html">Products</a></li>
-                <li class="NavButton" id = "NavProtect" ><a href="#">Protect</a></li> <!--only two links to webpages required, so remaining 4 buttons simply link back to top of the current page-->
+
+                <!-- These nav items are placeholders -->
+                <li class="NavButton" id = "NavProtect" ><a href="#">Protect</a></li>
                 <li class="NavButton" id = "NavStocklists"><a href="#">Stocklists</a></li>
                 <li class="NavButton" id = "NavEvents"><a href="#">Events</a></li>
                 <li class="NavButton" id = "NavReviews"><a href="#">Reviews</a></li>
             </ul>
         </nav>
+
         </header>
 
         <main>
-            <article>
-                <section id = "ProductGallery"> <!--Images from product gallery-->
-                    <img class = "productImages" src="images/prod-thumb1.jpg" alt = "Bike Oil Packaging"/>
-                    <img class = "productImages" src="images/prod-thumb2.jpg" alt = "Chains"/>
-                    <img class = "productImages" src="images/prod-thumb3.jpg" alt = "Bike Oil"/>
+
+            <!-- Product gallery, amin image & purchase info -->
+            <article class = "productLayout">
+
+                <!-- Thumbnail images switch the large image -->
+                <section id = "ProductGallery">
+
+                    <img 
+                        class = "productImages activeThumbnail" 
+                        src="images/prod-thumb1.jpg"
+                        data-large="images/robotjuicebikeoil.jpg" 
+                        alt = "Bike Oil Packaging"
+                    />
+
+                    <img
+                        class = "productImages" 
+                        src="images/prod-thumb2.jpg" 
+                        data-large="images/bikechain-bikeoil.jpg"
+                        alt = "Chains"
+                    />
+
+                    <img 
+                        class = "productImages"
+                        src="images/prod-thumb3.jpg" 
+                        data-large="images/prod-thumb3.jpg"
+                        alt = "Bike Oil"
+                    />
+
                 </section>
-                <img src="images/robotjuicebikeoil.jpg" alt = "Bike Oil - Big"/>
-                <section>
-                    <h2 id = "ProductName">Bike Oil</h2>  <!--Name and price of Product, separate for styling-->
+
+                <img
+                    id="MainProductImage"
+                    class="mainProductImage"
+                    src="images/robotjuicebikeoil.jpg"
+                    alt="Bike Oil - Big"
+                />
+
+                <section id="ProductInfo">
+                    
+                    <h2 id= "ProductName">Bike Oil</h2>
                     <p id = "Price">£99.99</p>
-                    <select id = "SizeSelection" name = "SizeSelection"> <!--select button for dropdown menu-->
-                        <option disabled selected>Size</option> <!--Inital text displayed in button-->
-                        <option value="small">Small</option> <!--Dropdown options-->
+
+                    <!-- Product option controls -->
+                    <select id = "SizeSelection" name = "SizeSelection">
+                        <option disabled selected>Size</option>
+                        <option value="small">Small</option>
                         <option value="medium">Medium</option>
                         <option value="large">Large</option>
                     </select>
+
                     <select id = "QuantitySelection" name = "QuantitySelection">
                         <option disabled selected>Qty</option>
                         <option value="1Item">1</option>
                         <option value="2Items">2</option>
                         <option value="3Items">3</option>
                     </select>
-                    <button id = "BuyButton">Buy Now</button> <!--dummy button does nothing being mock webpage-->
-                    <p><a href="#">Find Nearest Stocklist</a></p> 
-                    <!--hrefs link to relevant websites, except stocklist since it a fake website-->
-                    <p id = "share">share</p>
-                    <a href="https://en-gb.facebook.com/"><img src= "images/facebook.jpg" alt = "facebook"></a>
-                    <a href="https://twitter.com/"><img src= "images/twitter.jpg" alt = "twitter"></a>
-                    <a href="#"><img src= "images/email.jpg" alt = "email"></a>
+
+                    <button id = "BuyButton">Buy Now</button>
+
+                    <p id="StocklistLink"><a href="#">Find Nearest Stocklist</a></p> <!--hrefs link to relevant websites, except stocklist since it a fake website-->
+                    
+                    <!-- Social sharing links  -->
+                    <div id="ShareRow">
+                        <p id = "share">share</p>
+                        <a href="https://en-gb.facebook.com/"><img src= "images/facebook.jpg" alt = "facebook"></a>
+                        <a href="https://twitter.com/"><img src= "images/twitter.jpg" alt = "twitter"></a>
+                        <a href="#"><img src= "images/email.jpg" alt = "email"></a>
+                    </div>
+                    
                     <p>Robot Juice bike oil for bicycles stops rust and other corrosion from starting. Applied to already corroding metals it breaks down the corrosion and starts preventing it from building up and protects from the point of contact.</p>
+                
                 </section>
+
             </article>
-            <article>
+
+            <!-- Related product suggestions-->
+            <article class="similarProductsSection">
+
                 <h2>Similar Products</h2>
-                <section id = "similar products"> <!--Lists the similar products displayed-->
+                
+                <section id = "similarProducts">
                     <img src = "images/simprod.jpg" alt = simprod1>
                     <img src = "images/simprod.jpg" alt = simprod2>
                     <img src = "images/simprod.jpg" alt = simprod3>
@@ -85,77 +137,118 @@
                     <img src = "images/simprod.jpg" alt = simprod5>
                     <img src = "images/simprod.jpg" alt = simprod6>
                 </section>
+
             </article>
 
+            <!-- Review placeholders populated by reviews.json review data -->
             <article>
-                <section>
+
+                <section class="reviewHeader">
                 <h2>Product Reviews</h2>
                 <h2 id = "Stars" >*****</h2>
                 </section>
-                    <ul>
-                        <li class = "Review"> <!--Class for review following same strucutre and style-->
-                            <img class = "reviewImage" src ="images/reviewicon1.jpg" alt = "Review Icon 1">
-                            <section class = "reviewMiddle"> <!--section acts a middle for styling purposes-->
-                                <p class = "reviewName"></p> <!--Name of the review-->
-                            </section>
-                            <p class  = "reviewContent"></p> <!--displays review contents-->
-                        </li>
-                        <li class = "Review" >
-                            <img class = "reviewImage" src ="images/reviewicon1.jpg" alt = "Review Icon 1">
-                            <section class = "reviewMiddle">
-                                <p class = "reviewName" ></p>
-                            </section>
-                            <p class  = "reviewContent"></p>
-                        </li>
-                        <li class = "Review">
-                            <img class = "reviewImage"  src ="images/reviewicon1.jpg" alt = "Review Icon 1">
-                            <section class = "reviewMiddle">
-                                <p class = "reviewName"></p>
-                            </section>
-                            <p class  = "reviewContent"></p>
-                        </li>
-                        <li class = "Review">
-                            <img class = "reviewImage" src ="images/reviewicon2.jpg" alt = "Review Icon 1">
-                            <section class = "reviewMiddle">
-                                <p class = "reviewName" ></p>
-                            </section>
-                            <p class  = "reviewContent"></p>
-                        </li>
-                        <li class = "Review">
-                            <img class = "reviewImage"  src ="images/reviewicon1.jpg" alt = "Review Icon 1">
-                            <section class = "reviewMiddle">
-                                <p class = "reviewName"></p>
-                            </section>
-                            <p class  = "reviewContent"></p>
-                        </li>
-                    </ul>
-                    <button id = "RevealReviews">Read all Reviews</button> <!--button reveals all review when clicked through JS use-->
+                    
+                <ul id="reviews">
+
+                    <!-- First five reviews are always visible -->
+                    <li class = "Review"> <!--Class for review following same strucutre and style-->
+                        <img class = "reviewImage" src ="images/reviewicon1.jpg" alt = "Review Icon 1">
+                        
+                        <section class = "reviewMiddle"> <!--section acts a middle for styling purposes-->
+                            <p class="reviewStars"></p>
+                            <p class = "reviewName"></p> <!--Name of the review-->
+                        </section>
+                        
+                        <p class  = "reviewContent"></p>    
+                    </li>
+                    
+                    <li class = "Review" >
+                        <img class = "reviewImage roundedReviewImage" src ="images/reviewicon1.jpg" alt = "Review Icon 1">
+                        
+                        <section class = "reviewMiddle"> <!--section acts a middle for styling purposes-->
+                            <p class="reviewStars"></p>
+                            <p class = "reviewName"></p> <!--Name of the review-->
+                        </section>
+                        
+                        <p class  = "reviewContent"></p>
+                    </li>
+
+                    <li class = "Review">
+                        <img class = "reviewImage roundedReviewImage"  src ="images/reviewicon1.jpg" alt = "Review Icon 1">
+                        
+                        <section class = "reviewMiddle"> <!--section acts a middle for styling purposes-->
+                            <p class="reviewStars"></p>
+                            <p class = "reviewName"></p> <!--Name of the review-->
+                        </section>
+                        
+                        <p class  = "reviewContent"></p>
+                    </li>
+                    
+                    <li class = "Review">
+                        <img class = "reviewImage" src ="images/reviewicon2.jpg" alt = "Review Icon 1">
+                        
+                        <section class = "reviewMiddle">
+                            <p class="reviewStars"></p>
+                            <p class = "reviewName"></p> <!--Name of the review-->
+                        </section>
+                        
+                        <p class  = "reviewContent"></p>
+                    </li>
+                    
+                    <li class = "Review">
+                        <img class = "reviewImage roundedReviewImage"  src ="images/reviewicon1.jpg" alt = "Review Icon 1">
+                        
+                        <section class = "reviewMiddle">
+                            <p class="reviewStars"></p>
+                            <p class = "reviewName"></p> <!--Name of the review-->
+                        </section>
+                        
+                        <p class  = "reviewContent"></p>
+                    </li>
+
+                </ul>
+                    
+                <!-- reviews.js reveals or hides reviews after the first five based on user interaction -->
+                <button id = "RevealReviews">Read all Reviews</button> <!--button reveals all review when clicked through JS use-->
+            
             </article>
+        
         </main>
 
+        <!-- Site footer-->
         <footer>
+
+            <!-- Upper footer containing magazine review & useful links -->
             <article id = "footer1">
                 <img id = "BikeMag" src="images/cyclemagazine.jpg" alt = "Cycle Magazine"/>
-            <section id = LatestReviews>
+            
+                <section id = LatestReviews>
                 <h2 class ="footer1Header">Latest Reviews</h2>
                 <p class = "footer1Text">Cycling magazine has given Robot Juice a 5 star rating in its latest reviews of dry lubricants. Robot Juice Dry lube was rated the highest out of over 40 top brand dry lubes.</p>
             </section>
+            
             <section id = "footerLinks">
                 <h2 class = "footer1Header">Links</h2>
+
                 <ul id = "fLinks">
                     <li class = "f1Links"><a href="https://www.edgehill.ac.uk/">Edge Hill University</a></li>
                     <li class = "f1Links" ><a href="https://www.edgehill.ac.uk/computerscience/people/academic-staff/david-walsh/">Dave Walsh</a></li>
                     <li class = "f1Links"><a href="https://twitter.com/walsh_d">https://twitter.com/walsh_d</a></li>
                     <li class = "f1Links"><a href="#">CIS1110 - Web Design and Development module</a></li>
                 </ul>
+
             </section>
+
         </article>
 
+        <!-- Lower footer containing contact and legal information -->
         <article id ="footer2">
+
             <section id = "f2Left">
                 <p class ="footer2Text">Robot Juice Fictitious Products Not Ltd., Unit 9&#190;, Privet Drive, Little Whingeing, Surrey DN18 5RP</p>
                 <p class = "footer2Text">Telephone: +44 (0)1695 657648. Email: walshd@edgehill.ac.uk</p>
             </section>
+            
             <section id = "f2Right">
                 <ul id = "footer2List">
                     <li class = "f2Links"><a href = "#">Contact us</a></li>
@@ -166,11 +259,19 @@
                     <li>|</li>
                     <li class = "f2Links"><a href = "#">Accessibility</a></li>
                 </ul>
+                
                 <p class = "footer2Text">Copyright &#169; 2018 Dave Walsh. Design by Dave Walsh</p>
             </section>
+
         </article>
  
         </footer>
 
+        <!-- jQuery required by the page -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="reviews.js"></script>
+        <script src="product.js"></script>
+    
     </body>
+
 </html>

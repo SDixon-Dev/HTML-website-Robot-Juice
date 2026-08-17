@@ -1,13 +1,18 @@
-/* Shared page width */
+/*=====================================
+  SHARED PAGE LAYOUT
+  =====================================*/
 
-.homePage main {
-    display: block;
-}
-
+/* Both pages use normal block flow for the main content area */
+.homePage main,
 .productPage main {
     display: block;
 }
 
+/*=====================================
+  HEADER & NAV
+  =====================================*/
+
+/* keeps "Robot" beside the Juice/slogan group */
 #Logo {
     display: flex;
     align-items: flex-start;
@@ -15,10 +20,12 @@
     padding-bottom: 25px;
 }
 
+/* Veritcal position of Juice & slogan */
 #Logo > div {
     margin-top: 4px;
 }
 
+/* Displays nav items evenly across one row */
 #NavList {
     display: flex;
     width: 100%;
@@ -35,10 +42,12 @@
     text-align: center;
 }
 
+/*=====================================
+  INDEX PAGE
+  =====================================*/
 
-/* Homepage feature links */
-
-#articleLinks {
+/* Four featued product cards */
+  #articleLinks {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
@@ -55,8 +64,7 @@
 }
 
 
-/* Homepage news and poll */
-
+/* Latest news & reader polL two-column layout */
 #newsPollLayout{
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -72,18 +80,26 @@
     align-self: start;
 }
 
-/* Product page top area */
+/*=====================================
+  PRODUCT PAGE
+  =====================================*/
 
+/* Product gallery, main image & product info */
 .productLayout {
     display: grid;
     grid-template-columns: 100px minmax(0, 2fr) minmax(260px, 1fr);
     gap: 20px;
+    align-items: start;
 }
 
 #ProductGallery {
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+#ProductInfo {
+    min-width: 0;
 }
 
 .productImages {
@@ -94,9 +110,7 @@
     width: 100%;
 }
 
-
-/* Similar products */
-
+/* Similar products in six-column row */
 #similarProducts {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -107,10 +121,8 @@
     width: 100%;
 }
 
-
-/* Reviews */
-
-.review {
+/* Product Review rows */
+.Review {
     display: grid;
     grid-template-columns: 110px 230px 1fr;
     gap: 25px;
@@ -119,11 +131,14 @@
 
 .reviewImage {
     width: 100%;
+    object-fit: cover;
 }
 
+/*=====================================
+  FOOTER
+  =====================================*/
 
-/* Footer */
-
+  /* Upper footer: magazine, review text & links */
 #footer1 {
     display: grid;
     grid-template-columns: 180px 1fr 250px;
@@ -135,6 +150,7 @@
     width: 100%;
 }
 
+/* Lower footer: contact details & legal links */
 #footer2 {
     display: flex;
     justify-content: space-between;
@@ -147,23 +163,89 @@
 }
 
 
-/* Smaller screens */
+/*==========================================
+  RESPONSIVE LAYOUT (PHONE/SMALLER SCREENS)
+  ==========================================*/
 
 @media (max-width: 800px) {
+
+    /* Reduce the large desktop page padding on smaller screens */
+    header,
+    #footer1,
+    #footer2 {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    main {
+        padding-left: 25px;
+        padding-right: 25px;
+        padding-bottom: 25px;
+    }
+
+    /* Adds a matching grey line to the left of each navigation button */
+    .NavButton::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 33%;
+        height: 40%;
+        width: 1px;
+        background-color: #cccccc;
+    }
+
+    /* Ensures the final button also gets a right-hand line */
+    .NavButton:last-child::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 33%;
+        height: 40%;
+        width: 1px;
+        background-color: #cccccc;
+    }
+
+    /* Stack navigation and lower footer vertically */
     #NavList,
     #footer2 {
         flex-direction: column;
     }
 
+    /* Reduce multi-column product sections to two columns */
     #articleLinks,
     #similarProducts {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    main,
+    /* Stack the main product and footer layouts */
     .productLayout,
-    .review,
     #footer1 {
         display: block;
+    }
+
+    /* Stack Latest News and Reader Poll */
+    #newsPollLayout {
+        display: block;
+    }
+
+    /* Keep reviews contained inside the page */
+    .Review {
+        grid-template-columns: 80px minmax(100px, 1fr) minmax(0, 2fr);
+        gap: 15px;
+        width: 100%;
+    }
+
+    .reviewImage {
+        width: 80px;
+        height: auto;
+    }
+
+    .reviewMiddle,
+    .reviewContent {
+        min-width: 0;
+    }
+
+    .reviewContent {
+        overflow-wrap: break-word;
     }
 }
