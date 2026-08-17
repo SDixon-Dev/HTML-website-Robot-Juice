@@ -4,7 +4,8 @@ A responsive front-end website developed using **HTML, CSS and JavaScript**
 for a fictional bicycle and motorcycle lubricant company called **Robot Juice**.
 
 The project was originally developed as part of A University module and has been 
-revisited and refined as part of a personal GitHub portfolio.
+revisited and refined as part of a personal GitHub portfolio. The design adheres
+to images provided for reference.
 
 The website demonstrates responsive web design, CSS Grid and Flexbox layouts,
 DOM manipulation, local JSON data loading, browser storage and interactive
